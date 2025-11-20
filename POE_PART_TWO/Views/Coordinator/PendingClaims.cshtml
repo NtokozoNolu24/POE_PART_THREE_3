@@ -1,0 +1,51 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+
+<!-- Navigation bar -->
+<nav class="track-claims-navbar">
+    <div class="system-name">Contract Monthly Claim System</div>
+    <div class="nav-buttons">
+        <a class="btn" href="@Url.Action("Dashboard", "Home")">Home</a>
+        <a class="btn" href="@Url.Action("Claims", "Home")">Claims</a>
+        <a class="btn" href="@Url.Action("TrackClaims", "Home")">Track Claims</a>
+        <a class="btn" href="@Url.Action("Pre_Approved_Claims", "Home")">Pre-Approved Claims</a>
+        <a class="btn" href="@Url.Action("Approved_Claims", "Home")">Approved Claims</a>
+       
+    </div>
+</nav>
+
+<h2>Pending Claims</h2>
+
+@foreach (var claim in Model.Where(c => c.Status == "Pending"))
+{
+    <div class="claim-container">
+        <p><strong>Username:</strong> @claim.Username</p>
+        <p><strong>Faculty Name:</strong> @claim.FacultyName</p>
+       
+        <p><strong>Sessions Covered:</strong> @claim.SessionsCovered</p>
+        <p><strong>Hours Worked:</strong> @claim.HoursWorked</p>
+        <p><strong>Total Amount:</strong> @claim.TotalAmount</p>
+
+        <button class="btn btn-success" onclick="approveClaim(@claim.ClaimId)">Approve</button>
+        <button class="btn btn-danger" onclick="rejectClaim(@claim.ClaimId)">Reject</button>
+    </div>
+}
+
+<script>
+    function approveClaim(id) {
+        // Call controller action to approve claim
+        fetch(`/Home/ApproveClaim/${id}`, {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(() => location.reload());
+    }
+
+    function rejectClaim(id) {
+        // Call controller action to reject claim
+        fetch(`/Home/RejectClaim/${id}`, {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(() => location.reload());
+    }
+</script>

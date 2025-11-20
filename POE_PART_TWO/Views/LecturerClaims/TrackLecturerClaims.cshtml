@@ -1,0 +1,90 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+
+@{
+    ViewData["Title"] = "Track My Claims";
+}
+
+<!-- Navbar for Lecturer -->
+<nav class="dashboard-navbar">
+    <div class="system-name">Contract Monthly Claim System</div>
+    <div class="nav-buttons">
+        <a class="btn" href="@Url.Action("Dashboard", "LecturerClaims")">Dashboard</a>
+        <a class="btn" href="@Url.Action("Create", "LecturerClaims")">Submit Claim</a>
+        <a class="btn active">Track My Claims</a>
+        <a class="btn logout" href="@Url.Action("Logout", "LecturerClaims")">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4" style="color: blueviolet;">Track Your Claims</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <p>You have not submitted any claims yet.</p>
+            <a class="btn btn-primary" href="@Url.Action("Create", "LecturerClaims")">Submit Your First Claim</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead class="table-purple">
+                    <tr>
+                        <th>Submission Date</th>
+                        <th>Faculty</th>
+                        <th>Sessions Covered</th>
+                        <th>Hours Worked</th>
+                        <th>Hourly Rate</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Document</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var claim in Model)
+                    {
+                        <tr>
+                            <td>@claim.SubmissionDate.ToString("dd MMM yyyy - HH:mm")</td>
+                            <td>@claim.FacultyName</td>
+                            <td>@claim.SessionsCovered</td>
+                            <td>@claim.HoursWorked</td>
+                            <td>R @claim.HourlyRate.ToString("F2")</td>
+                            <td><strong>R @claim.TotalAmount.ToString("F2")</strong></td>
+                            <td>
+                                <span class="status-badge
+                            @(claim.Status == "Approved" ? "status-approved" :
+                                                            claim.Status == "Rejected" ? "status-rejected" : "status-pending")">
+                            @claim.Status
+                        </span>
+                    </td>
+                    <td>
+                        @if (claim.ClaimFile != null && claim.ClaimFile.Length > 0)
+                                {
+                                    <a href="@Url.Action("Download", new { id = claim.ClaimId })" target="_blank" class="btn btn-sm btn-info">View</a>
+                                }
+                            </td>
+                            <td>
+                                @if (claim.Status == "Pending")
+                                {
+                                    <a href="@Url.Action("Edit", new { id = claim.ClaimId })" class="btn btn-sm btn-warning">Edit</a>
+
+                                    <form asp-action="Delete" asp-route-id="@claim.ClaimId" method="post" style="display:inline;"
+                                          onsubmit="return confirm('Are you sure you want to delete this claim?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Locked</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

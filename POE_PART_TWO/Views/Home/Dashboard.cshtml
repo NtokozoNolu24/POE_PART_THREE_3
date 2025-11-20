@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-container">
+    <!-- Navigation bar -->
+    <nav class="dashboard-navbar">
+        <div class="system-name">Contract Monthly Claim System</div>
+        <div class=nav-buttons>
+            <a class="btn" href="@Url.Action("Dashboard", "Home")">Home</a>
+            <a class="btn" href="@Url.Action("Create", "LecturerClaims")">Submit Claim</a>
+            <a class="btn" href="@Url.Action("Index", "LecturerClaims")">Track Lecturer Claims</a>
+            <a class="btn" href="@Url.Action("Pre_Approved_Claims", "Home")">Pre-Approved Claims</a>
+            <a class="btn" href="@Url.Action("Approved_Claims", "Home")">Approved Claims</a>
+        </div>
+    </nav>
+</div>
+
+<!-- Main Content -->
+<div class="dashboard-main">
+    <div class=" welcome-container">
+        <div class="welcome-section">
+            <h1 style="color: blueviolet">Welcome to the Contract Monthly Claim System</h1>
+            <p>
+                The purpose of this system is to make it easier for lecturers to submit their monthly claims.
+                It offers a user-friendly platform for filing, confirming, and accepting claims,
+                guaranteeing effectiveness and precision in the handling of lecturer claims.
+            </p>
+            <p>
+                The Program Coordinator evaluates submitted claims for preapproval
+                before the program manager makes the final decision to accept or reject them.
+                Every user signs up and logs in in accordance with their roles.
+            </p>
+        </div>
+
+
+        <!-- Key Features -->
+        <div class="features-section">
+            <h2>Key Features:</h2>
+            <ul>
+                <li>Easy claim submission with document uploads.</li>
+                <li>Real-time claim status tracking.</li>
+                <li>Approval workflow for coordinators and managers.</li>
+                <li>Secure login with role-based access.</li>
+            </ul>
+        </div>
+
+        <!-- Role Sections -->
+        <div class="roles-section">
+            <div class="role-card">
+                <h3>Lecturer</h3>
+                <p>Submit your monthly claim and upload supporting documents.</p>
+                <a href="@Url.Action("Create", "LecturerClaims")" class="btn-role">Submit Claims</a>
+                <a href="@Url.Action("Index", "LecturerClaims")" class="btn-role">Track Claims</a>
+            </div>
+
+            <div class="role-card">
+                <h3>Program Coordinator</h3>
+                <p>Review and track lecturer claims before approval.</p>
+                <a href="@Url.Action("Pre_Approved_Claims", "Home")" class="btn-role">Pre-Approved Claims</a>
+            </div>
+
+            <div class="role-card">
+                <h3>Program Manager</h3>
+                <p>Review coordinator-approved claims for final approval.</p>
+                <a href="@Url.Action("Approved_Claims", "Home")" class="btn-role">Approved Claims</a>
+            </div>
+        </div>
+        <div class="login-button">
+            <a class=" btn" href="@Url.Action("Index", "Home")">Log out</a>
+        </div>
+        <!-- Image at bottom of the page -->
+        <div class="dashboard-image">
+            <img src="@Url.Content("~/images/claim-logo-2.png")" alt="Description" />
+        </div>
+    </div>
+</div>

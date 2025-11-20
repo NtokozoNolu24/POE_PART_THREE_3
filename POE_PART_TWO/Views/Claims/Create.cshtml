@@ -1,0 +1,63 @@
+﻿@model POE_PART_TWO.Models.LecturerClaim
+
+@{
+    ViewData["Title"] = "Create Claim";
+}
+
+<h2>Create Claim</h2>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Username"></label>
+        <input asp-for="Username" class="form-control" />
+        <span asp-validation-for="Username" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FacultyName"></label>
+        <input asp-for="FacultyName" class="form-control" />
+        <span asp-validation-for="FacultyName" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group">
+        <label asp-for="SessionsCovered"></label>
+        <input asp-for="SessionsCovered" class="form-control" />
+        <span asp-validation-for="SessionsCovered" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="HoursWorked"></label>
+        <input asp-for="HoursWorked" class="form-control" />
+        <span asp-validation-for="HoursWorked" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TotalAmount"></label>
+        <input asp-for="TotalAmount" class="form-control" />
+        <span asp-validation-for="TotalAmount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AdditionalNotes"></label>
+        <input asp-for="AdditionalNotes" class="form-control" />
+        <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+    </div>
+
+     <div class="form-group">
+        <label>Upload Claim File</label>
+        <input type="file" name="ClaimFile" class="form-control" />
+    </div> 
+
+    <div class="form-group">
+        <input type="submit" value="Submit Claim" class="btn btn-primary" />
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

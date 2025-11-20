@@ -1,0 +1,44 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+
+@{
+    ViewData["Title"] = "Pending Claims Verification";
+}
+
+<h2>Pending Claims for Verification</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ClaimId)</th>
+            <th>@Html.DisplayNameFor(model => model.Username)</th>
+            <th>@Html.DisplayNameFor(model => model.FacultyName)</th>
+           
+            <th>@Html.DisplayNameFor(model => model.SessionsCovered)</th>
+            <th>@Html.DisplayNameFor(model => model.HoursWorked)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.ClaimId</td>
+                <td>@claim.Username</td>
+                <td>@claim.FacultyName</td>
+                
+                <td>@claim.SessionsCovered</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.TotalAmount</td>
+                <td>
+                    <form asp-action="ApproveClaim" asp-route-id="@claim.ClaimId" method="post" style="display:inline-block">
+                        <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                    </form>
+                    <form asp-action="RejectClaim" asp-route-id="@claim.ClaimId" method="post" style="display:inline-block">
+                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

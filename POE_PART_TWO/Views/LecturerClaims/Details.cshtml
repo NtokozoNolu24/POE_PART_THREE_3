@@ -1,0 +1,74 @@
+﻿@model POE_PART_TWO.Models.LecturerClaim
+
+@{
+    ViewData["Title"] = "Details";
+}
+<!-- Navigation bar -->
+<nav class="claims-navbar">
+    <div class="system-name">Contract Monthly Claim System</div>
+    <div class=nav-buttons>
+        <a class="btn" href="@Url.Action("Dashboard", "Home")">Home</a>
+        <a class="btn" href="@Url.Action("Create", "LecturerClaims")">Submit Claim</a>
+        <a class="btn" href="@Url.Action("Index", "LecturerClaims")">Track Lecturer Claims</a>
+        <a class="btn" href="@Url.Action("Pre_Approved_Claims", "Home")">Pre-Approved Claims</a>
+        <a class="btn" href="@Url.Action("Approved_Claims", "Home")">Approved Claims</a>
+    </div>
+</nav>
+
+<body class="details-page">
+<h1>Details</h1>
+
+<div>
+    <h4>LecturerClaim</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Username)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Username)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FacultyName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FacultyName)
+        </dd>
+       
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SessionsCovered)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SessionsCovered)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.HoursWorked)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.HoursWorked)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TotalAmount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TotalAmount)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.AdditionalNotes)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.AdditionalNotes)
+        </dd>
+    </dl>
+</div>
+<div>
+        <a asp-action="Edit" asp-route-id="@Model?.ClaimId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
+</body>

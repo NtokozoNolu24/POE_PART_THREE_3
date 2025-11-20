@@ -1,0 +1,71 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+@{
+    ViewData["Title"] = "HR Dashboard";
+}
+
+<nav class="dashboard-navbar">
+    <div class="system-name">Contract Monthly Claim System</div>
+    <div class="nav-buttons">
+        <a class="btn active">Approved Claims</a>
+        <a href="@Url.Action("GeneratePaymentReport")" class="btn btn-success">Export to Excel</a>
+        <a class="btn logout" href="@Url.Action("Logout", "Account")">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="welcome-section text-center">
+        <h1>Welcome, @ViewBag.HRName</h1>
+        <p class="lead">Approved claims ready for payment processing</p>
+    </div>
+
+    <div class="text-center mb-4">
+        <h3>Total Approved: @Model.Count() claims</h3>
+        <h3 style="color: #6A0DAD; font-size: 28px;">
+            Total Payable: R @Model.Sum(c => c.TotalAmount).ToString("F2")
+        </h3>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <h4>No approved claims ready for payment yet.</h4>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Lecturer</th>
+                        <th>Faculty</th>
+                        <th>Hours</th>
+                        <th>Rate</th>
+                        <th>Total</th>
+                        <th>Submitted</th>
+                        <th>File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td><strong>@c.Username</strong></td>
+                            <td>@c.FacultyName</td>
+                            <td>@c.HoursWorked</td>
+                            <td>R @c.HourlyRate.ToString("F2")</td>
+                            <td style="color:#6A0DAD; font-weight:bold;">R @c.TotalAmount.ToString("F2")</td>
+                            <td>@c.SubmissionDate.ToString("dd MMM yyyy")</td>
+                            <td>
+                                @if (c.ClaimFile != null)
+                                {
+                                    <a href="@Url.Action("Download", "LecturerClaims", new { id = c.ClaimId })" target="_blank" class="btn btn-sm btn-info">View</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

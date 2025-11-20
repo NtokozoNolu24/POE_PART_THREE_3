@@ -1,0 +1,47 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+
+@{
+    ViewData["Title"] = "Track Claims";
+}
+
+<h1>Track Claims</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Username)</th>
+            <th>@Html.DisplayNameFor(model => model.FacultyName)</th>
+           
+            <th>@Html.DisplayNameFor(model => model.SessionsCovered)</th>
+            <th>@Html.DisplayNameFor(model => model.HoursWorked)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>@Html.DisplayNameFor(model => model.AdditionalNotes)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => claim.Username)</td>
+                <td>@Html.DisplayFor(modelItem => claim.FacultyName)</td>
+               
+                <td>@Html.DisplayFor(modelItem => claim.SessionsCovered)</td>
+                <td>@Html.DisplayFor(modelItem => claim.HoursWorked)</td>
+                <td>@Html.DisplayFor(modelItem => claim.TotalAmount)</td>
+                <td>@Html.DisplayFor(modelItem => claim.Status)</td>
+                <td>@Html.DisplayFor(modelItem => claim.AdditionalNotes)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@claim.ClaimId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@claim.ClaimId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@claim.ClaimId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

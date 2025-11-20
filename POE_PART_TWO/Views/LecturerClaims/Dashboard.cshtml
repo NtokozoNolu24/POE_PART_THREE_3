@@ -1,0 +1,55 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+@{
+    ViewData["Title"] = "Lecturer Dashboard";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lecturer Dashboard</title>
+    <link rel="stylesheet" href="~/css/styling.css" />
+</head>
+<body class="dashboard-page">
+    <nav class="dashboard-navbar">
+        <div class="system-name">Contract Monthly Claim System</div>
+        <div class="nav-buttons">
+            <a class="btn active" href="@Url.Action("Dashboard")">Dashboard</a>
+            <a class="btn" href="@Url.Action("Create")">Submit New Claim</a>
+            <a class="btn" href="@Url.Action("TrackLecturerClaims", "LecturerClaims")">Track My Claims</a>
+            <a class="btn logout" href="@Url.Action("Logout")">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <!-- Personalized Welcome -->
+        <div class="welcome-section text-center">
+            <h1 style="color: blueviolet">
+                @ViewBag.WelcomeMessage
+            </h1>
+            <div class="mt-4">
+                <p class="lead">
+                    The purpose of this system is to make it easier for lecturers to submit their monthly claims.<br>
+                    It offers a user-friendly platform for filing, confirming, and accepting claims,
+                    guaranteeing effectiveness and precision in the handling of lecturer claims.
+                </p>
+                <p class="lead">
+                    The Program Coordinator evaluates submitted claims for preapproval<br>
+                    before the program manager makes the final decision to accept or reject them.<br>
+                    Every user signs up and logs in in accordance with their roles.
+                </p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="text-center mt-5">
+            <a href="@Url.Action("Create")" class="btn btn-success btn-lg mx-3">Submit New Claim</a>
+            <a href="@Url.Action("TrackLecturerClaims")" class="btn btn-primary btn-lg mx-3">Track My Claims</a>
+        </div>
+
+        <!-- Logo at bottom -->
+        <div class="text-center mt-5">
+            <img src="~/images/claim-logo-2.png" alt="Claim System Logo" style="max-width: 300px;" />
+        </div>
+        </div>
+</body>
+</html>

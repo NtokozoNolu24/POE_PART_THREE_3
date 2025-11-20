@@ -1,0 +1,38 @@
+﻿@model List<POE_PART_TWO.Models.LecturerClaim>
+<!--This page by the programme manager and academic manager-->
+@{
+    ViewData["Title"] = "Review Claims";
+}
+
+<!--This table displays the claims submitted by lecturers for review-->
+<h2>Review Claims</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Lecturer</th>
+            <th>Hours Worked</th>
+            <th>Date Submitted</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var claim in Model)
+        {
+           /* <tr>
+                <td>@claim.Lecturer?.FullName</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.DateSubmitted.ToShortDateString()</td>
+                <td>@claim.Status</td>
+                <td>
+                    <a asp-action="Approve" asp-route-id="@claim.ClaimId" class="btn btn-success">Approve</a>
+                    <a asp-action="Reject" asp-route-id="@claim.ClaimId" class="btn btn-danger">Reject</a>
+                </td>
+            </tr>*/
+        }
+    </tbody>
+</table>
+
+

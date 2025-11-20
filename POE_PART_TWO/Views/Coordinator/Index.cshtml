@@ -1,0 +1,95 @@
+﻿@model IEnumerable<POE_PART_TWO.Models.LecturerClaim>
+<!--Track claims page-->
+@{
+    ViewData["Title"] = "Index"; //dont change
+}
+
+<!--Navigation bar-->
+<nav class="lecturer-claims-navbar">
+    <div class="system-name">Contract Monthly Claim System</div>
+    <div class=nav-buttons>
+        <a class="btn" href="@Url.Action("Dashboard", "Home")">Home</a>
+        <a class="btn" href="@Url.Action("Create", "LecturerClaims")">Submit Claim</a>
+        <a class="btn" href="@Url.Action("Index", "LecturerClaims")">Track Lecturer Claims</a>
+        <a class="btn" href="@Url.Action("Pre_Approved_Claims", "Home")">Pre-Approved Claims</a>
+        <a class="btn" href="@Url.Action("Approved_Claims", "Home")">Approved Claims</a>
+    </div>
+</nav>
+
+
+<body class="lecturer-claim-container">
+
+<h1>Lecturer Claims </h1>
+
+<p>
+    <a asp-action="Create">Create New Claim</a>
+</p>
+<table class="lecturer-table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Username)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FacultyName)
+            </th>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.SessionsCovered)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoursWorked)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TotalAmount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AdditionalNotes)
+            </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ClaimFile)
+                </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FacultyName)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.SessionsCovered)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HoursWorked)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TotalAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AdditionalNotes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClaimFile)
+            </td>
+            <td>
+                        <a asp-action="Edit" asp-route-id="@item.ClaimId">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.ClaimId">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.ClaimId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</body>

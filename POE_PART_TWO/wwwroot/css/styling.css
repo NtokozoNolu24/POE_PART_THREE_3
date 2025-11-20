@@ -1,0 +1,361 @@
+﻿/* ============================================= */
+/*           CONTRACT MONTHLY CLAIM SYSTEM       */
+/*           Unified & Clean Purple Theme        */
+/* ============================================= */
+
+/* ---------- GLOBAL & BODY ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: linear-gradient(to bottom, #f3e8ff, #e0c3fc);
+    color: #333;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    color: #4B0082;
+    
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+p, label, input, select, textarea {
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+
+/* ---------- LOGIN & REGISTER PAGES ---------- */
+.login-page, .register-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #d1b3e0;
+    min-height: 100vh;
+}
+
+.login-image, .register-image {
+    margin-bottom: 20px;
+}
+
+    .login-image img, .register-image img {
+        width: 600px;
+        height: 200px;
+    }
+
+.login-container, .register-container {
+    background: #ccc;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    width: 400px;
+    text-align: center;
+}
+
+    .login-container input, .register-container input,
+    .login-container select, .register-container select {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+        .login-container input[type="submit"],
+        .register-container input[type="submit"],
+        .btn-submit {
+            background: blueviolet;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .login-container input[type="submit"]:hover,
+            .register-container input[type="submit"]:hover,
+            .btn-submit:hover {
+                background: darkviolet;
+            }
+
+.login-link a {
+    color: blueviolet;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+
+/* ---------- NAVBAR (ALL DASHBOARDS) ---------- */
+.dashboard-navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #4B0082;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.system-name {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+    .nav-buttons .btn {
+        padding: 10px 24px;
+        background-color: #6A0DAD;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .nav-buttons .btn:hover {
+            background-color: #5a2ca0;
+            transform: translateY(-2px);
+        }
+
+        .nav-buttons .btn.active {
+            background-color: #8a2be2;
+            box-shadow: 0 0 10px rgba(138,43,226,0.6);
+        }
+
+        .nav-buttons .btn.logout {
+            background-color: #9b59b6;
+        }
+
+            .nav-buttons .btn.logout:hover {
+                background-color: #8e44ad;
+            }
+
+/* ---------- CONTAINERS & WELCOME ---------- */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.welcome-section {
+    background: #d1b3e0;
+    padding: 50px 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(107,13,134,0.15);
+    margin-bottom: 40px;
+}
+
+    .welcome-section h1 {
+        color: #4B0082;
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .welcome-section p {
+        font-size: 18px;
+        text-align: left;
+        line-height: 1.8;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+/* ---------- FORMS (Submit / Edit Claim) ---------- */
+.claim-form-wrapper {
+    max-width: 600px; 
+    margin: 40px auto; 
+    padding: 30px;
+    background: #ccc; 
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+    .claim-form-wrapper .form-group {
+        margin-bottom: 20px;
+    }
+
+    .claim-form-wrapper h1 {
+        text-align: center;
+        color: #4B0082;
+        margin-bottom: 30px;
+        font-size: 32px;
+    }
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control, .form-control-file {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #cabfde;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+    .form-control:focus {
+        border-color: #6A0DAD;
+        box-shadow: 0 0 10px rgba(106,13,173,0.3);
+        outline: none;
+    }
+
+/* ---------- TABLES ---------- */
+.table {
+    width: 100%;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+    .table thead {
+        background-color: #4B0082;
+        color: white;
+    }
+
+    .table th, .table td {
+        padding: 16px;
+        text-align: center;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f0e6ff;
+    }
+
+/* ---------- STATUS BADGES ---------- */
+.status-badge {
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-success {
+    background: #27ae60;
+}
+
+    .btn-success:hover {
+        background: #219a52;
+    }
+
+.btn-warning {
+    background: #f39c12;
+}
+
+    .btn-warning:hover {
+        background: #e67e22;
+    }
+
+.btn-danger {
+    background: #e74c3c;
+}
+
+    .btn-danger:hover {
+        background: #c0392b;
+    }
+
+.btn-info {
+    background: #3498db;
+}
+
+    .btn-info:hover {
+        background: #2980b9;
+    }
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* ---------- ALERTS ---------- */
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ---------- IMAGES & LOGO ---------- */
+.dashboard-image {
+    text-align: center;
+    margin: 40px 0;
+    padding: 0 50px; 
+}
+
+    .dashboard-image img {
+        width: 90%; 
+        max-width: 1200px; 
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(107, 13, 134, 0.3);
+        transition: transform 0.3s ease;
+    }
+
+        .dashboard-image img:hover {
+            transform: scale(1.02);
+        }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .nav-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .welcome-section {
+        padding: 30px 20px;
+    }
+
+    .login-container, .register-container {
+        width: 90%;
+    }
+}
